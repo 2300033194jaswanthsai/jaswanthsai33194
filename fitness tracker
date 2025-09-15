@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness Tracker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #f0f2f5;
+        }
+        .tracker-container {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .metric {
+            margin: 1rem 0;
+            padding: 1rem;
+            border-radius: 5px;
+            background-color: #f8f9fa;
+        }
+        .value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #007bff;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 0.5rem;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="tracker-container">
+        <h1>Fitness Tracker</h1>
+        
+        <div class="metric">
+            <h2>Steps</h2>
+            <div class="value" id="steps">0</div>
+            <button onclick="incrementSteps()">Add Steps</button>
+            <button onclick="resetSteps()">Reset Steps</button>
+        </div>
+
+        <div class="metric">
+            <h2>Heart Rate (BPM)</h2>
+            <div class="value" id="heartRate">0</div>
+            <button onclick="startHeartRateMonitor()">Start Monitoring</button>
+            <button onclick="stopHeartRateMonitor()">Stop Monitoring</button>
+        </div>
+    </div>
+
+    <script>
+        let steps = 0;
+        let heartRateMonitor;
+
+        function incrementSteps() {
+            steps += 100;
+            document.getElementById('steps').textContent = steps;
+        }
+
+        function resetSteps() {
+            steps = 0;
+            document.getElementById('steps').textContent = steps;
+        }
+
+        function startHeartRateMonitor() {
+            // Simulating heart rate monitoring with random values
+            heartRateMonitor = setInterval(() => {
+                const heartRate = Math.floor(Math.random() * (100 - 60) + 60);
+                document.getElementById('heartRate').textContent = heartRate;
+            }, 1000);
+        }
+
+        function stopHeartRateMonitor() {
+            clearInterval(heartRateMonitor);
+            document.getElementById('heartRate').textContent = '0';
+        }
+    </script>
+</body>
+</html>
+
